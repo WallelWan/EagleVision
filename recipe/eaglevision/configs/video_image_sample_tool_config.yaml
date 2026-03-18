@@ -1,0 +1,24 @@
+tools:
+  - class_name: "verl.tools.video_image_sample_tool.VideoImageSampleTool"
+    config:
+      # Gaussian similarity parameters (from paper Table SPF-DPP)
+      sigma_p: 1.0        # translation scale (meters normalization), paper: sigma_t=1
+      beta: 2.0           # rotation sensitivity for BEV heading differences measured in degrees
+      tau_s: 0.1          # minimum similarity threshold; queries below this return an error prompt
+      alpha_s: 0.1        # spatial penalty magnitude when score < tau_s
+      # Output image size
+      resize_width: 320
+      resize_height: 240
+      type: native
+    tool_schema:
+      type: "function"
+      function:
+        name: "video_image_sample_tool"
+        description: "Given camera parameters in a bird's-eye-view (BEV) coordinate system, this tool retrieves the most similar video frame to assist in answering the question. Example: {\"name\": \"video_image_sample_tool\", \"arguments\": {\"camera\": [100, 200, 145]}}"
+        parameters:
+          type: "object"
+          properties:
+            camera:
+              type: "array"
+              description: "The camera parameters as [x1, y1, r], where (x1, y1) are BEV coordinates and r is the camera heading in degrees: r=270 faces right, r=90 faces left, r=0 faces up, and r=180 faces down in the BEV frame."
+          required: ["camera"]
